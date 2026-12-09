@@ -17,8 +17,8 @@ form_endpoint: ""
 
 # If the site is served from https://<user>.github.io/<repo>/, set baseurl to "/<repo>".
 # For a user/organization site (https://<user>.github.io/) or a custom domain, keep "".
-url: ""
-baseurl: ""
+url: "https://horch-labs.github.io"
+baseurl: "/construct-ua-bench-site"
 
 # ─────────────────────────────────────────────────────────────
 #  Build settings — normally no need to touch.
