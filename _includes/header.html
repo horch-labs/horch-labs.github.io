@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      {{ site.title }}
+    </a>
+
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" data-nav-toggle>
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav" data-nav>
+      <ul>
+        {% for item in site.data.navigation %}
+          {% assign active = false %}
+          {% if page.url contains item.link %}{% assign active = true %}{% endif %}
+          {% if item.link == "/blog/" and page.collection == "posts" %}{% assign active = true %}{% endif %}
+          <li><a href="{{ item.link | relative_url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ item.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn-outline btn-sm header-contact" href="mailto:{{ site.contact_email }}">Contact us</a>
+    </nav>
+  </div>
+</header>

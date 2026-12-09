@@ -1,0 +1,19 @@
+# Shown on the home page under "What we build".
+- title: UA Bench
+  tag: Benchmark
+  description: >-
+    Placeholder — a suite of evaluation tasks measuring how well language models
+    understand, reason and write in Ukrainian.
+  link: /research/
+- title: Open datasets
+  tag: Data
+  description: >-
+    Placeholder — curated, human-verified Ukrainian datasets for training,
+    fine-tuning and evaluating models.
+  link: /datasets/
+- title: Evaluation tooling
+  tag: Tools
+  description: >-
+    Placeholder — lightweight open-source tools to run the benchmark,
+    reproduce results and compare models side by side.
+  link: /blog/

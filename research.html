@@ -1,0 +1,46 @@
+---
+title: Research
+permalink: /research/
+description: Publications and ongoing research.
+---
+{% assign pubs = site.data.publications | where_exp: "p", "p.hidden != true" %}
+{% assign in_progress = pubs | where: "status", "in_progress" %}
+{% assign published = pubs | where_exp: "p", "p.status != 'in_progress'" %}
+{% assign by_year = published | group_by: "year" | sort: "name" | reverse %}
+{% assign topics = pubs | map: "topics" | join: "|" | split: "|" | uniq | sort %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Research</h1>
+    <p class="lead">Placeholder — our papers on evaluating and building language models for Ukrainian. Some of them are still in progress.</p>
+  </div>
+</section>
+
+<section class="container research" data-filter-scope>
+  {% if pubs.size == 0 %}
+    {% include empty-state.html title="Publications are on the way" text="Our first papers are in preparation. Check back soon." %}
+  {% else %}
+  <div class="chips" role="toolbar" aria-label="Filter by topic">
+    <button class="chip active" data-filter="all">All</button>
+    {% for t in topics %}
+      <button class="chip" data-filter="{{ t | slugify }}">{{ t }}</button>
+    {% endfor %}
+  </div>
+
+  {% if in_progress.size > 0 %}
+    <div class="pub-group" data-filter-section>
+      <h2 class="group-title">In progress</h2>
+      {% for pub in in_progress %}{% include publication.html pub=pub %}{% endfor %}
+    </div>
+  {% endif %}
+
+  {% for group in by_year %}
+    <div class="pub-group" data-filter-section>
+      <h2 class="group-title">{{ group.name }}</h2>
+      {% for pub in group.items %}{% include publication.html pub=pub %}{% endfor %}
+    </div>
+  {% endfor %}
+
+  <p class="empty muted" data-filter-empty hidden>No publications for this topic yet.</p>
+  {% endif %}
+</section>

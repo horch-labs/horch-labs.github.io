@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo" href="{{ '/' | relative_url }}">
+        {{ site.title }}
+      </a>
+      <p class="muted footer-tagline">{{ site.tagline }}</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        {% for item in site.data.navigation %}
+          <li><a href="{{ item.link | relative_url }}">{{ item.name }}</a></li>
+        {% endfor %}
+        <li><a href="{{ '/request-samples/' | relative_url }}">Request samples</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        {% assign links = site.data.links | where_exp: "x", "x.hidden != true" %}{% for link in links %}
+          <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom muted">© {{ site.time | date: "%Y" }} {{ site.title }}</div>
+</footer>

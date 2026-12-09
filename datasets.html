@@ -1,0 +1,50 @@
+---
+title: Datasets
+permalink: /datasets/
+description: Off-the-shelf Ukrainian datasets. Request a free sample.
+---
+{% assign datasets = site.datasets | sort: "order", "last" %}
+{% assign categories = datasets | map: "category" | uniq | sort %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Off-the-shelf datasets</h1>
+    <p class="lead">Ready-to-use, human-verified Ukrainian datasets. Pick one to request a free sample.</p>
+  </div>
+</section>
+
+<section class="container" data-filter-scope>
+  {% if datasets.size > 0 %}
+  <div class="chips" role="toolbar" aria-label="Filter by type">
+    <button class="chip active" data-filter="all">All</button>
+    {% for c in categories %}<button class="chip" data-filter="{{ c | slugify }}">{{ c }}</button>{% endfor %}
+  </div>
+  {% else %}
+  <p class="muted empty-note">Our off-the-shelf datasets are being prepared. In the meantime, tell us what data you need.</p>
+  {% endif %}
+
+  <div class="grid grid-3" data-filter-section>
+    {% for ds in datasets %}
+      <a class="card card-link dataset-card" href="{{ ds.url | relative_url }}" data-filter-item data-tags="{{ ds.category | slugify }}">
+        <div class="tag-list">
+          <span class="badge badge-accent">{{ ds.category }}</span>
+          {% if ds.status == "in_progress" %}<span class="badge badge-progress">In progress</span>{% endif %}
+        </div>
+        <h3>{{ ds.title }}</h3>
+        <p class="muted">{{ ds.summary }}</p>
+        <dl class="mini-stats">
+          {% if ds.size %}<div><dt>Size</dt><dd>{{ ds.size }}</dd></div>{% endif %}
+          {% if ds.languages %}<div><dt>Language</dt><dd>{{ ds.languages }}</dd></div>{% endif %}
+        </dl>
+        <span class="card-arrow">Request samples →</span>
+      </a>
+    {% endfor %}
+
+    <a class="card card-link card-add" href="{{ '/request-samples/' | relative_url }}" data-filter-item data-tags="all">
+      <span class="plus" aria-hidden="true">+</span>
+      <h3>Need a custom dataset?</h3>
+      <p class="muted">Tell us what data you need and we'll collect it for you.</p>
+    </a>
+  </div>
+  <p class="empty muted" data-filter-empty hidden>No datasets in this category yet.</p>
+</section>

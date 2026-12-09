@@ -1,0 +1,14 @@
+{% assign p = include.post %}
+<a class="card card-link post-card{% if include.featured %} featured{% endif %}" href="{{ p.url | relative_url }}"
+   data-filter-item data-tags="{{ p.category | default: 'post' }}">
+  <div class="post-meta">
+    {% if p.category == "event" %}<span class="badge badge-event">Event</span>{% else %}<span class="badge badge-accent">Post</span>{% endif %}
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
+  </div>
+  <h3>{{ p.title }}</h3>
+  <p class="muted">{{ p.description | default: p.excerpt | strip_html | truncatewords: 30 }}</p>
+  {% if p.category == "event" and p.event_date %}
+    <p class="event-line">When: {{ p.event_date | date: "%B %-d, %Y" }}{% if p.location %} · {{ p.location }}{% endif %}</p>
+  {% endif %}
+  <span class="card-arrow">Read more →</span>
+</a>

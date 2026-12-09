@@ -1,0 +1,110 @@
+---
+title: Home
+---
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">Open research · Ukrainian AI</span>
+    <h1>Benchmarks and data for <span class="hl">Ukrainian</span> language models</h1>
+    <p class="lead">
+      Placeholder — we build open evaluation benchmarks and human-verified datasets
+      that help researchers and companies measure and improve AI systems in Ukrainian.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/datasets/' | relative_url }}">Explore datasets</a>
+      <a class="btn btn-outline" href="{{ '/research/' | relative_url }}">Read our research</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>What we build</h2>
+      <p class="muted">Placeholder — a short paragraph about the project and its goals.</p>
+    </div>
+    <div class="grid grid-3">
+      {% assign projects = site.data.projects | where_exp: "x", "x.hidden != true" %}{% for p in projects %}
+        <a class="card card-link" href="{{ p.link | relative_url }}">
+          <span class="badge badge-accent">{{ p.tag }}</span>
+          <h3>{{ p.title }}</h3>
+          <p class="muted">{{ p.description }}</p>
+          <span class="card-arrow">Learn more →</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <h2>Team</h2>
+      <p class="muted">Placeholder — who we are and how we work together.</p>
+    </div>
+    <div class="grid grid-3">
+      {% assign team = site.data.team | where_exp: "x", "x.hidden != true" %}{% for m in team %}
+        <div class="card person">
+          {% if m.photo %}
+            <img class="avatar" src="{{ m.photo | relative_url }}" alt="{{ m.name }}">
+          {% else %}
+            {% assign parts = m.name | split: " " %}
+            <div class="avatar" aria-hidden="true">{{ parts[0] | slice: 0 }}{{ parts[1] | slice: 0 }}</div>
+          {% endif %}
+          <h3>{{ m.name }}</h3>
+          <p class="role">{{ m.role }}</p>
+          <p class="muted">{{ m.bio }}</p>
+          {% if m.links.size > 0 %}
+            <p class="person-links">
+              {% for l in m.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}
+            </p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section class="section">
+  <div class="container">
+    <div class="section-head row">
+      <h2>Latest from the blog</h2>
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">All posts →</a>
+    </div>
+    <div class="grid grid-3">
+      {% for post in site.posts limit:3 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{%- comment -%} Alternate backgrounds: soft only when the blog section sits between Team and Resources. {%- endcomment -%}
+<section class="section{% if site.posts.size > 0 %} section-soft{% endif %}">
+  <div class="container">
+    <div class="section-head">
+      <h2>Resources</h2>
+    </div>
+    <div class="grid grid-3">
+      {% assign links = site.data.links | where_exp: "x", "x.hidden != true" %}{% for link in links %}
+        <a class="card card-link" href="{{ link.url }}" target="_blank" rel="noopener">
+          <h3>{{ link.name }} <span class="ext">↗</span></h3>
+          <p class="muted">{{ link.description }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-box big">
+      <div>
+        <h2>Need data for your model?</h2>
+        <p class="muted">Request a free sample of any dataset, or tell us what you need.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ '/request-samples/' | relative_url }}">Request samples</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Request-samples form.  Usage: {% include request-form.html dataset="slug" %}
+  With site.form_endpoint set, the form posts there; otherwise JS opens a pre-filled email.
+{%- endcomment -%}
+{% assign selected = include.dataset %}
+{% assign all_datasets = site.datasets | sort: "order", "last" %}
+<form class="request-form js-request-form"
+      {% if site.form_endpoint != "" %}action="{{ site.form_endpoint }}" method="POST"{% endif %}
+      data-email="{{ site.contact_email }}">
+  <div class="field">
+    <label for="rf-dataset">Dataset</label>
+    <select id="rf-dataset" name="dataset">
+      <option value="">Not sure yet / custom dataset</option>
+      {% for ds in all_datasets %}
+        {% assign slug = ds.slug | default: ds.id | split: "/" | last %}
+        <option value="{{ ds.title | escape }}" data-slug="{{ slug }}"{% if slug == selected %} selected{% endif %}>{{ ds.title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="rf-name">Name</label>
+      <input id="rf-name" name="name" type="text" required autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="rf-email">Work email</label>
+      <input id="rf-email" name="email" type="email" required autocomplete="email">
+    </div>
+  </div>
+  <div class="field">
+    <label for="rf-company">Company / organization</label>
+    <input id="rf-company" name="company" type="text" autocomplete="organization">
+  </div>
+  <div class="field">
+    <label for="rf-message">What will you use the data for?</label>
+    <textarea id="rf-message" name="message" rows="4" placeholder="Use case, volume, timeline…"></textarea>
+  </div>
+  <button class="btn btn-primary btn-block" type="submit">Request samples</button>
+  <p class="form-note muted">We usually reply within 2 business days.</p>
+</form>

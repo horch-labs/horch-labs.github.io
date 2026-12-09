@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{% assign is_event = false %}{% if page.category == "event" %}{% assign is_event = true %}{% endif %}
+{% capture request_url %}{{ '/request-samples/' | relative_url }}{% if page.dataset %}?dataset={{ page.dataset }}{% endif %}{% endcapture %}
+
+<article class="post">
+  <header class="post-hero">
+    <div class="container narrow">
+      <a class="back-link" href="{{ '/blog/' | relative_url }}">← Blog</a>
+      <div class="post-meta">
+        <span class="badge {% if is_event %}badge-event{% else %}badge-accent{% endif %}">{% if is_event %}Event{% else %}Post{% endif %}</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        {% if page.author %}<span>· {{ page.author }}</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+
+      {% if is_event %}
+        <div class="event-box">
+          {% if page.event_date %}<div><span class="muted">When</span><strong>{{ page.event_date | date: "%B %-d, %Y" }}</strong></div>{% endif %}
+          {% if page.location %}<div><span class="muted">Where</span><strong>{{ page.location }}</strong></div>{% endif %}
+          {% if page.register_url %}<a class="btn btn-outline btn-sm" href="{{ page.register_url }}" target="_blank" rel="noopener">Register</a>{% endif %}
+        </div>
+      {% endif %}
+
+      <div class="post-actions">
+        <a class="btn btn-primary" href="{{ request_url }}">Request samples</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container narrow">
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {% if page.tags.size > 0 %}
+      <div class="tag-list post-tags">
+        {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+      </div>
+    {% endif %}
+
+    <aside class="cta-box">
+      <div>
+        <h3>Want to see the data?</h3>
+        <p class="muted">Get a free sample of our datasets for your use case.</p>
+      </div>
+      <a class="btn btn-primary" href="{{ request_url }}">Request samples</a>
+    </aside>
+  </div>
+</article>
