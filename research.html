@@ -3,7 +3,8 @@ title: Research
 permalink: /research/
 description: Publications and ongoing research.
 ---
-{% assign pubs = site.data.publications | where_exp: "p", "p.hidden != true" %}
+{% assign empty_list = "" | split: "" %}
+{% assign pubs = site.data.publications | default: empty_list | where_exp: "p", "p.hidden != true" %}
 {% assign in_progress = pubs | where: "status", "in_progress" %}
 {% assign published = pubs | where_exp: "p", "p.status != 'in_progress'" %}
 {% assign by_year = published | group_by: "year" | sort: "name" | reverse %}

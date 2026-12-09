@@ -1,6 +1,11 @@
 ---
 title: Home
 ---
+{%- comment -%} Data files may be missing (e.g. not committed): fall back to an empty list. {%- endcomment -%}
+{% assign empty_list = "" | split: "" %}
+{% assign projects = site.data.projects | default: empty_list | where_exp: "x", "x.hidden != true" %}
+{% assign team = site.data.team | default: empty_list | where_exp: "x", "x.hidden != true" %}
+{% assign links = site.data.links | default: empty_list | where_exp: "x", "x.hidden != true" %}
 <section class="hero">
   <div class="container hero-inner">
     <span class="eyebrow">Open research · Ukrainian AI</span>
@@ -16,6 +21,7 @@ title: Home
   </div>
 </section>
 
+{% if projects.size > 0 %}
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -23,7 +29,7 @@ title: Home
       <p class="muted">Placeholder — a short paragraph about the project and its goals.</p>
     </div>
     <div class="grid grid-3">
-      {% assign projects = site.data.projects | where_exp: "x", "x.hidden != true" %}{% for p in projects %}
+      {% for p in projects %}
         <a class="card card-link" href="{{ p.link | relative_url }}">
           <span class="badge badge-accent">{{ p.tag }}</span>
           <h3>{{ p.title }}</h3>
@@ -34,7 +40,9 @@ title: Home
     </div>
   </div>
 </section>
+{% endif %}
 
+{% if team.size > 0 %}
 <section class="section section-soft">
   <div class="container">
     <div class="section-head">
@@ -42,7 +50,7 @@ title: Home
       <p class="muted">Placeholder — who we are and how we work together.</p>
     </div>
     <div class="grid grid-3">
-      {% assign team = site.data.team | where_exp: "x", "x.hidden != true" %}{% for m in team %}
+      {% for m in team %}
         <div class="card person">
           {% if m.photo %}
             <img class="avatar" src="{{ m.photo | relative_url }}" alt="{{ m.name }}">
@@ -63,6 +71,7 @@ title: Home
     </div>
   </div>
 </section>
+{% endif %}
 
 {% if site.posts.size > 0 %}
 <section class="section">
@@ -80,6 +89,7 @@ title: Home
 </section>
 {% endif %}
 
+{% if links.size > 0 %}
 {%- comment -%} Alternate backgrounds: soft only when the blog section sits between Team and Resources. {%- endcomment -%}
 <section class="section{% if site.posts.size > 0 %} section-soft{% endif %}">
   <div class="container">
@@ -87,7 +97,7 @@ title: Home
       <h2>Resources</h2>
     </div>
     <div class="grid grid-3">
-      {% assign links = site.data.links | where_exp: "x", "x.hidden != true" %}{% for link in links %}
+      {% for link in links %}
         <a class="card card-link" href="{{ link.url }}" target="_blank" rel="noopener">
           <h3>{{ link.name }} <span class="ext">↗</span></h3>
           <p class="muted">{{ link.description }}</p>
@@ -96,6 +106,7 @@ title: Home
     </div>
   </div>
 </section>
+{% endif %}
 
 <section class="section">
   <div class="container">
