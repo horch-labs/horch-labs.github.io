@@ -251,6 +251,7 @@ p { margin: 0 0 1em; }
 .empty-state h2 { font-size: 1.5rem; }
 .empty-state p { margin: 0; }
 .empty-note { margin: -8px 0 28px; }
+.datasets-list { padding-bottom: 96px; }
 
 .site-footer { border-top: 1px solid var(--border); padding: 56px 0 32px; background: var(--bg); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 32px; }
@@ -284,5 +285,6 @@ p { margin: 0 0 1em; }
   .field-row { flex-direction: column; }
   .hero { padding: 64px 0 56px; }
   .section { padding: 56px 0; }
+  .datasets-list { padding-bottom: 64px; }
   .cta-box.big { padding: 32px; }
 }
