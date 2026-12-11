@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- comment -%} Simple text page written in Markdown: title + optional lead from front matter, body below. {%- endcomment -%}
+<section class="page-hero">
+  <div class="container narrow">
+    <h1>{{ page.title }}</h1>
+    {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="container narrow page-body">
+  <div class="prose">
+    {{ content }}
+  </div>
+</section>
