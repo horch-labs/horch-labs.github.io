@@ -11,6 +11,8 @@
   --radius-sm: 12px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
   --max: 1180px;
+  --space-section: clamp(48px, 3vw + 32px, 72px);
+  --space-hero-top: clamp(56px, 4vw + 40px, 96px);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -101,14 +103,16 @@ p { margin: 0 0 1em; }
 .nav-open .nav-toggle span:first-child { transform: translateY(4px) rotate(45deg); }
 .nav-open .nav-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
-.hero { padding: 96px 0 80px; }
+.hero { padding: var(--space-hero-top) 0 0; } /* the next section supplies the gap below */
 .hero h1 { max-width: 900px; }
 .hero .hl { background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 90%, transparent 90%); }
 .hero .lead { margin-bottom: 2em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .eyebrow { display: inline-block; margin-bottom: 1.2em; font-size: .85rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); padding: .35em .9em; border-radius: 999px; }
 
-.section { padding: 80px 0; }
+.section { padding-block: var(--space-section); }
+/* Two sections on the same background: don't stack bottom + top padding */
+.section:not(.section-soft) + .section:not(.section-soft) { padding-top: 0; }
 .section-soft { background: var(--bg-soft); }
 .section-head { margin-bottom: 36px; max-width: 720px; }
 .section-head.row { display: flex; justify-content: space-between; align-items: baseline; max-width: none; gap: 16px; }
@@ -251,7 +255,7 @@ p { margin: 0 0 1em; }
 .empty-state h2 { font-size: 1.5rem; }
 .empty-state p { margin: 0; }
 .empty-note { margin: -8px 0 28px; }
-.datasets-list { padding-bottom: 96px; }
+.datasets-list { padding-bottom: var(--space-section); }
 
 .site-footer { border-top: 1px solid var(--border); padding: 56px 0 32px; background: var(--bg); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 32px; }
@@ -283,8 +287,5 @@ p { margin: 0 0 1em; }
   .pub { flex-direction: column; gap: 12px; }
   .pub-links { flex-direction: row; align-items: center; padding: 0; }
   .field-row { flex-direction: column; }
-  .hero { padding: 64px 0 56px; }
-  .section { padding: 56px 0; }
-  .datasets-list { padding-bottom: 64px; }
   .cta-box.big { padding: 32px; }
 }
