@@ -8,11 +8,9 @@ title: Home
 {% assign links = site.data.links | default: empty_list | where_exp: "x", "x.hidden != true" %}
 <section class="hero">
   <div class="container hero-inner">
-    <span class="eyebrow">Open research · Ukrainian AI</span>
-    <h1>Benchmarks and data for <span class="hl">Ukrainian</span> language models</h1>
+    <h1>Benchmarks and data for large language models in <span class="hl">Ukrainian</span></h1>
     <p class="lead">
-      Placeholder — we build open evaluation benchmarks and human-verified datasets
-      that help researchers and companies measure and improve AI systems in Ukrainian.
+      We create and supply high-quality training data for LLMs, with a focus on the Ukrainian language.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{{ '/datasets/' | relative_url }}">Explore datasets</a>
@@ -26,7 +24,7 @@ title: Home
   <div class="container">
     <div class="section-head">
       <h2>What we build</h2>
-      <p class="muted">Placeholder — a short paragraph about the project and its goals.</p>
+      <!-- <p class="muted">Placeholder — a short paragraph about the project and its goals.</p> -->
     </div>
     <div class="grid grid-3">
       {% for p in projects %}
@@ -89,7 +87,7 @@ title: Home
 </section>
 {% endif %}
 
-{% if links.size > 0 %}
+<!-- {% if links.size > 0 %}
 {%- comment -%} Alternate backgrounds: soft only when the blog section sits between Team and Resources. {%- endcomment -%}
 <section class="section{% if site.posts.size > 0 %} section-soft{% endif %}">
   <div class="container">
@@ -106,14 +104,14 @@ title: Home
     </div>
   </div>
 </section>
-{% endif %}
+{% endif %} -->
 
 <section class="section">
   <div class="container">
     <div class="cta-box big">
       <div>
         <h2>Need data for your model?</h2>
-        <p class="muted">Request a free sample of any dataset, or tell us what you need.</p>
+        <p class="muted">Request a sample of any dataset, or tell us what you need.</p>
       </div>
       <a class="btn btn-primary" href="{{ '/request-samples/' | relative_url }}">Request samples</a>
     </div>

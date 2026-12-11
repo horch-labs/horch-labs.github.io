@@ -29,29 +29,25 @@
     });
   });
 
-  var params = new URLSearchParams(location.search);
-  var wanted = params.get("dataset");
+  var wanted = new URLSearchParams(location.search).get("dataset");
   if (wanted) {
-    var opt = document.querySelector('.js-request-form option[data-slug="' + CSS.escape(wanted) + '"]');
-    if (opt) opt.selected = true;
+    var opt = document.querySelector('#rf-subjects option[data-slug="' + CSS.escape(wanted) + '"]');
+    var subj = document.getElementById("rf-subject");
+    if (opt && subj && !subj.value) subj.value = opt.value;
   }
 
   document.querySelectorAll(".js-request-form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
-      if (form.getAttribute("action")) return; // real backend configured
       e.preventDefault();
       var d = new FormData(form);
-      var dataset = d.get("dataset") || "Custom dataset";
       var body = [
-        "Dataset: " + dataset,
         "Name: " + d.get("name"),
-        "Email: " + d.get("email"),
         "Company: " + (d.get("company") || "-"),
         "",
         d.get("message") || ""
       ].join("\n");
       location.href = "mailto:" + form.getAttribute("data-email") +
-        "?subject=" + encodeURIComponent("Sample request: " + dataset) +
+        "?subject=" + encodeURIComponent(d.get("subject") || "Request") +
         "&body=" + encodeURIComponent(body);
     });
   });

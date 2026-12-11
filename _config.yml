@@ -2,23 +2,18 @@
 #  Site settings — edit these first.
 # ─────────────────────────────────────────────────────────────
 title: horch-labs
-tagline: Benchmarks & datasets for Ukrainian-language AI
+tagline: Benchmarks & datasets in Ukrainian-language
 description: >-
   Open research, evaluation benchmarks and high-quality datasets
   for building and measuring AI systems in Ukrainian.
 
-# The "Contact us" button in the header and the request-samples forms use this.
+# The "Contact us" button in the header and the request form (opens a pre-filled email) use this.
 contact_email: oleksahorch@gmail.com
-
-# Optional: a form backend (e.g. https://formspree.io/f/xxxxxx).
-# Leave empty and the "Request samples" form opens the visitor's mail client
-# with a pre-filled email to contact_email instead.
-form_endpoint: ""
 
 # If the site is served from https://<user>.github.io/<repo>/, set baseurl to "/<repo>".
 # For a user/organization site (https://<user>.github.io/) or a custom domain, keep "".
 url: "https://horch-labs.github.io"
-baseurl: "/horch-labs"
+baseurl: ""
 
 # ─────────────────────────────────────────────────────────────
 #  Build settings — normally no need to touch.

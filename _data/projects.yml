@@ -1,19 +1,6 @@
 # Shown on the home page under "What we build".
-- title: UA Bench
+- title: ConStruct-UA Bench
   tag: Benchmark
   description: >-
-    Placeholder — a suite of evaluation tasks measuring how well language models
-    understand, reason and write in Ukrainian.
+    The first Ukrainian benchmark for structured information extraction, built from real, complex procurement contracts of Ukrainian state institutions and manually curated.
   link: /research/
-- title: Open datasets
-  tag: Data
-  description: >-
-    Placeholder — curated, human-verified Ukrainian datasets for training,
-    fine-tuning and evaluating models.
-  link: /datasets/
-- title: Evaluation tooling
-  tag: Tools
-  description: >-
-    Placeholder — lightweight open-source tools to run the benchmark,
-    reproduce results and compare models side by side.
-  link: /blog/

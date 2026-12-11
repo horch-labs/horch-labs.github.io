@@ -1,7 +1,4 @@
 # Resource links — shown on the home page and in the footer.
 - name: GitHub
   url: https://github.com/horch-labs
-  description: Source code, benchmark harness and issue tracker.
-- name: Documentation
-  url: "#"
-  description: How to run the benchmark and submit results.
+  description: github 
