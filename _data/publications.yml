@@ -4,3 +4,8 @@
   status: preprint       # or in_progress → "In progress" badge, link optional
   pdf: /assets/files/construct-ua-bench.pdf   
   topics: [Benchmarks, LLMs, IE]     # topic filter chips are built from these
+- title: "TenderComplaints bench"
+  authors: O. Horchynskyi, T. Berezanskyi 
+  year: 2026
+  status: in_progress       
+  topics: [Benchmarks, LLMs, legal]     

@@ -4,7 +4,7 @@ permalink: /datasets/
 description: Off-the-shelf Ukrainian datasets. Request a free sample.
 ---
 {% assign datasets = site.datasets | sort: "order", "last" %}
-{% assign categories = datasets | map: "category" | uniq | sort %}
+{% assign categories = datasets | map: "category" | uniq | sort_natural %}
 
 <section class="page-hero">
   <div class="container">
@@ -25,9 +25,9 @@ description: Off-the-shelf Ukrainian datasets. Request a free sample.
 
   <div class="grid grid-3" data-filter-section>
     {% for ds in datasets %}
-      <a class="card card-link dataset-card" href="{{ ds.url | relative_url }}" data-filter-item data-tags="{{ ds.category | slugify }}">
+      <a class="card card-link dataset-card" href="{{ ds.url | relative_url }}" data-filter-item data-tags="{% for c in ds.category %}{{ c | slugify }} {% endfor %}">
         <div class="tag-list">
-          <span class="badge badge-accent">{{ ds.category }}</span>
+          {% for c in ds.category %}<span class="badge badge-accent">{{ c }}</span>{% endfor %}
           {% if ds.status == "in_progress" %}<span class="badge badge-progress">In progress</span>{% endif %}
         </div>
         <h3>{{ ds.title }}</h3>

@@ -4,3 +4,8 @@
   description: >-
     The first Ukrainian benchmark for structured information extraction, built from real, complex procurement contracts of Ukrainian state institutions and manually curated.
   link: /research/
+- title: TenderComplaints Bench 
+  tag: Benchmark 
+  description: >- 
+    The benchmark tasks model with predicting an outcome of a tender complaint issued by one of the procurument parties by anti monopoly comitte. Requires to take into context a large amount of documents, understanding legal norms, and correctly predicting the outcome. Uses real tender contracts issued by Ukrainian institutions. 
+  link: /research/

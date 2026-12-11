@@ -58,7 +58,7 @@ Create `_datasets/my-dataset.md`. The file name becomes the URL (`/datasets/my-d
 ---
 title: My dataset
 summary: Short description for the card.
-category: Text            # used for the filter chips (Text, Audio, Image…)
+category: [Text, QA]      # one or more; used for the filter chips (Text, Audio, Image…)
 tags: [QA]
 size: 10k items
 languages: Ukrainian
